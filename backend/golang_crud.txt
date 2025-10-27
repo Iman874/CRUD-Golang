@@ -1,0 +1,37 @@
+-- Create Database
+CREATE DATABASE IF NOT EXISTS golang_crud;
+
+-- Use Database
+USE golang_crud;
+
+-- Create Users Table
+CREATE TABLE IF NOT EXISTS users (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    created_at DATETIME(3) DEFAULT NULL,
+    updated_at DATETIME(3) DEFAULT NULL,
+    deleted_at DATETIME(3) DEFAULT NULL,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    INDEX idx_users_deleted_at (deleted_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Note: 
+-- 1. The table includes gorm.Model fields (id, created_at, updated_at, deleted_at)
+-- 2. email field has UNIQUE constraint as specified in the model
+-- 3. An index is created for deleted_at for soft delete functionality
+-- 4. Using InnoDB engine for transaction support
+-- 5. Using utf8mb4 character set and collation for full Unicode support
+
+-- Sample INSERT statement for testing (optional)
+-- INSERT INTO users (created_at, name, email, password) VALUES
+--     (NOW(), 'John Doe', 'john@example.com', 'password123'),
+--     (NOW(), 'Jane Smith', 'jane@example.com', 'password456');
+
+-- How to use:
+-- 1. Open MySQL command line or MySQL management tool
+-- 2. Copy and paste these commands
+-- 3. Execute the commands in sequence
+
+-- To drop the database and start fresh (be careful with this in production):
+-- DROP DATABASE IF EXISTS golang_crud;
